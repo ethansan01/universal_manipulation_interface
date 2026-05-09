@@ -49,15 +49,15 @@ absolute TCP pose6 + gripper width
 
 ### Checkpoint loading and real eval
 
-- [eval_real_bimanual_umi.py](/home/yiheng/universal_manipulation_interface/scripts_real/eval_real_bimanual_umi.py)
+- [eval_real_bimanual_umi.py](../scripts_real/eval_real_bimanual_umi.py)
 
 ### Real observation formatting
 
-- [real_inference_util.py](/home/yiheng/universal_manipulation_interface/umi/real_world/real_inference_util.py)
+- [real_inference_util.py](../umi/real_world/real_inference_util.py)
 
 ### Live environment interface
 
-- [bimanual_umi_env.py](/home/yiheng/universal_manipulation_interface/umi/real_world/bimanual_umi_env.py)
+- [bimanual_umi_env.py](../umi/real_world/bimanual_umi_env.py)
 
 ## 1. What Is Inside The Checkpoint
 
@@ -71,10 +71,7 @@ Real eval script does:
 - rebuild workspace from that config
 - load model state
 
-See:
-
-- [eval_real_bimanual_umi.py:160-165](/home/yiheng/universal_manipulation_interface/scripts_real/eval_real_bimanual_umi.py:160)
-- [eval_real_bimanual_umi.py:266-277](/home/yiheng/universal_manipulation_interface/scripts_real/eval_real_bimanual_umi.py:266)
+See `scripts_real/eval_real_bimanual_umi.py`, especially the checkpoint load block around lines `160-165` and the workspace/model restoration block around lines `266-277`.
 
 Important consequence:
 
@@ -92,7 +89,7 @@ Policy expects an `obs_dict` matching `cfg.task.shape_meta.obs`.
 
 For current task config:
 
-- [umi_bimanual_xarm_3cam.yaml](/home/yiheng/universal_manipulation_interface/diffusion_policy/config/task/umi_bimanual_xarm_3cam.yaml)
+- [umi_bimanual_xarm_3cam.yaml](../diffusion_policy/config/task/umi_bimanual_xarm_3cam.yaml)
 
 model expects keys:
 
@@ -115,9 +112,7 @@ So one inference call uses short history, not a single frame.
 
 ## 3. Raw Environment Observation Format
 
-Live environment returns raw observation history through:
-
-- [BimanualUmiEnv.get_obs](/home/yiheng/universal_manipulation_interface/umi/real_world/bimanual_umi_env.py:352)
+Live environment returns raw observation history through `BimanualUmiEnv.get_obs` in [bimanual_umi_env.py](../umi/real_world/bimanual_umi_env.py).
 
 Raw output contains:
 
@@ -137,9 +132,7 @@ This is **not yet** model-ready.
 
 ## 4. How Raw Observation Becomes Model Input
 
-UMI formats real observation with:
-
-- [get_real_umi_obs_dict](/home/yiheng/universal_manipulation_interface/umi/real_world/real_inference_util.py:62)
+UMI formats real observation with `get_real_umi_obs_dict` in [real_inference_util.py](../umi/real_world/real_inference_util.py).
 
 That function does three important things.
 
@@ -160,9 +153,7 @@ For each robot:
 3. convert to relative representation
 4. convert from pose matrix to `pose10d = pos3 + rot6d6`
 
-See:
-
-- [real_inference_util.py:100-117](/home/yiheng/universal_manipulation_interface/umi/real_world/real_inference_util.py:100)
+See `umi/real_world/real_inference_util.py`, especially the self-pose conversion block around lines `100-117`.
 
 Important note:
 
@@ -178,9 +169,7 @@ UMI code can also compute:
 - `robot1_eef_pos_wrt0`
 - `robot1_eef_rot_axis_angle_wrt0`
 
-See:
-
-- [real_inference_util.py:119-147](/home/yiheng/universal_manipulation_interface/umi/real_world/real_inference_util.py:119)
+See `umi/real_world/real_inference_util.py`, especially the cross-arm conversion block around lines `119-147`.
 
 For your current no-`wrt` config, these keys are not needed by the model.
 
@@ -208,9 +197,7 @@ for real-time inference.
 
 ## 6. What `policy.predict_action(...)` Returns
 
-UMI real eval calls:
-
-- [eval_real_bimanual_umi.py:529-538](/home/yiheng/universal_manipulation_interface/scripts_real/eval_real_bimanual_umi.py:529)
+UMI real eval calls `policy.predict_action(...)` in `scripts_real/eval_real_bimanual_umi.py`, around lines `529-538`.
 
 Specifically:
 
@@ -267,9 +254,7 @@ So one timestep of policy output is:
 
 ## 8. How To Convert Policy Output Into Executable Robot Commands
 
-UMI uses:
-
-- [get_real_umi_action](/home/yiheng/universal_manipulation_interface/umi/real_world/real_inference_util.py:173)
+UMI uses `get_real_umi_action` in [real_inference_util.py](../umi/real_world/real_inference_util.py).
 
 This function bridges model-space to robot-space.
 
@@ -331,9 +316,7 @@ After conversion, one action row is:
 ]
 ```
 
-That is exactly the format expected by:
-
-- [BimanualUmiEnv.exec_actions](/home/yiheng/universal_manipulation_interface/umi/real_world/bimanual_umi_env.py:481)
+That is exactly the format expected by `BimanualUmiEnv.exec_actions` in [bimanual_umi_env.py](../umi/real_world/bimanual_umi_env.py).
 
 which dispatches:
 
