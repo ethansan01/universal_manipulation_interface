@@ -349,7 +349,7 @@ class UmiDataset(BaseDataset):
             action_pose_mat = convert_pose_mat_rep(
                 action_mat, 
                 base_pose_mat=pose_mat[-1],
-                pose_rep=self.obs_pose_repr,
+                pose_rep=self.action_pose_repr,
                 backward=False)
         
             # convert pose to pos + rot6d representation
