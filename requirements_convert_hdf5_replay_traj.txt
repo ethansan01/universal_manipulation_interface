@@ -1,0 +1,11 @@
+# Minimal dependencies for:
+# - exporting relative action chunks from episode.hdf5
+# - reading chunk CSV/JSON
+# - decoding relative chunks back to absolute replay targets
+
+numpy
+scipy
+h5py
+omegaconf
+zarr
+numcodecs
